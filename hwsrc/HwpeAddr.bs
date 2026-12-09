@@ -1,0 +1,16 @@
+package HwpeAddr(
+  hwpeAddr2d,
+  macStepInt16
+) where
+
+hwpeAddr2d :: Bit 32 -> Bit 16 -> Bit 16 -> Bit 8 -> Bit 8 -> Bit 32
+hwpeAddr2d base s0 s1 i0 i1 =
+  let a0 :: Bit 32 = (zeroExtend s0) * (zeroExtend i0)
+      a1 :: Bit 32 = (zeroExtend s1) * (zeroExtend i1)
+  in base + a0 + a1
+
+macStepInt16 :: Int 32 -> Bit 16 -> Bit 16 -> Int 32
+macStepInt16 acc w a =
+  let sw :: Int 32 = signExtend (unpack w)
+      sa :: Int 32 = signExtend (unpack a)
+  in acc + (sw * sa)
